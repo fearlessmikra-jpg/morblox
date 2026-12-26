@@ -1,0 +1,262 @@
+/* ============================================================
+   Morblox — экран входа / регистрации
+   ============================================================ */
+
+html.is-auth body {
+  overflow: hidden;
+}
+
+.auth {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.auth-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 60% at 12% 0%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 62%),
+    radial-gradient(60% 50% at 92% 12%, #eef4ff 0%, transparent 60%),
+    linear-gradient(180deg, #eef1f6 0%, #dce2ea 100%);
+}
+
+html[data-theme="dark"] .auth-bg {
+  background:
+    radial-gradient(70% 60% at 12% 0%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 62%),
+    linear-gradient(180deg, #1a1e24 0%, #101318 100%);
+}
+
+.auth-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 22px;
+  width: min(1040px, 100%);
+  animation: authIn var(--dur-4, 0.32s) var(--ease, cubic-bezier(0.22, 0.8, 0.26, 1)) both;
+}
+
+.auth.is-done {
+  opacity: 0;
+  transition: opacity 0.22s linear;
+}
+
+@keyframes authIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------- левая колонка ---------------- */
+.auth-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 34px 34px 30px;
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(110% 80% at 100% 0%, rgba(255, 255, 255, 0.92), transparent 58%),
+    var(--surface-grad);
+  border: 1px solid var(--line);
+  border-bottom-color: var(--line-2);
+  box-shadow: var(--bevel), var(--edge), var(--elev-2);
+}
+
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.auth-side h1 {
+  font-size: 34px;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.auth-lead {
+  max-width: 42ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.auth-points {
+  display: grid;
+  gap: 10px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: var(--r-md);
+  background: var(--surface-grad-2);
+  border: 1px solid var(--line);
+  box-shadow: var(--bevel);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.auth-points svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--brand);
+}
+
+.auth-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+/* ---------------- карточка формы ---------------- */
+.auth-card {
+  align-self: start;
+  padding: 20px;
+  border-radius: var(--r-xl);
+  background: var(--surface-grad);
+  border: 1px solid var(--line);
+  border-bottom-color: var(--line-2);
+  box-shadow: var(--bevel), var(--edge), var(--elev-3);
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: 16px;
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 2px 4px rgba(16, 20, 26, 0.07);
+}
+
+.auth-tab {
+  flex: 1 1 0;
+  height: 34px;
+  border-radius: var(--r-full);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+  transition: background var(--dur-1) var(--ease-soft), color var(--dur-1) linear;
+}
+
+.auth-tab.is-active {
+  background: var(--surface-grad);
+  color: var(--text);
+  box-shadow: var(--bevel), var(--elev-1);
+}
+
+html[data-theme="dark"] .auth-tab.is-active {
+  background: linear-gradient(180deg, #414a54, #333a42);
+  color: #fff;
+}
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-titles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.auth-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--red, #e5484d) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--red, #e5484d) 32%, var(--line));
+  color: color-mix(in srgb, var(--red, #e5484d) 82%, var(--text));
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.auth-error [data-auth-error-text] {
+  flex: 1 1 auto;
+}
+
+.auth-error .btn {
+  flex: 0 0 auto;
+}
+
+.auth-submit {
+  width: 100%;
+  height: 44px;
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.auth-submit.is-busy {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.auth-note {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-3);
+  text-align: center;
+}
+
+/* ---------------- адаптив ---------------- */
+@media (max-width: 940px) {
+  .auth-shell {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(520px, 100%);
+  }
+  .auth-side {
+    padding: 24px 22px 22px;
+  }
+  .auth-side h1 {
+    font-size: 26px;
+  }
+  .auth-points {
+    display: none;
+  }
+  .auth-foot {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth {
+    padding: 12px;
+    align-items: start;
+  }
+  .auth-side {
+    padding: 18px 16px 16px;
+  }
+  .auth-side h1 {
+    font-size: 22px;
+  }
+  .auth-lead {
+    font-size: 13px;
+  }
+  .auth-card {
+    padding: 14px;
+  }
+}

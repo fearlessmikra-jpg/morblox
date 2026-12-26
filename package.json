@@ -1,0 +1,22 @@
+{
+  "name": "morblox",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Morblox — лаунчер с 3D-гардеробом и настоящим сервером (аккаунты, друзья, комнаты)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js --port 8000 --bind 0.0.0.0",
+    "dev": "node server/index.js --port 8000 --bind 0.0.0.0",
+    "serve": "node server/index.js --port 8000 --bind 0.0.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "morblox",
+    "launcher",
+    "three.js",
+    "websocket"
+  ],
+  "license": "MIT"
+}

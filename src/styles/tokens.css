@@ -1,0 +1,335 @@
+/* ============================================================
+   Morblox — дизайн-токены
+   Светлая система в духе настоящего Roblox + настраиваемое
+   оформление: акцент, фон, скругление, глубина теней, тема.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- поверхности ---------- */
+  --bg: #e8ebf0;
+  --bg-2: #dfe3e9;
+  --surface: #ffffff;
+  --surface-2: #f6f7f9;
+  --surface-3: #eceff3;
+  --surface-4: #dfe3e9;
+
+  /* мягкий «объём» поверхностей — верх светлее низа */
+  --surface-grad: linear-gradient(180deg, #ffffff 0%, #f7f9fc 52%, #e9edf4 100%);
+  --surface-grad-2: linear-gradient(180deg, #f9fafb, #eef1f5);
+
+  /* ---------- линии ---------- */
+  --line: #e2e5ea;
+  --line-2: #d0d5dc;
+  --line-3: #b3bac3;
+
+  /* ---------- текст ---------- */
+  --text: #14181c;
+  --text-2: #59606b;
+  --text-3: #878e98;
+  --on-ink: #ffffff;
+
+  /* ---------- брендинг / управляемые акценты ---------- */
+  --ink: #15181c;
+  --ink-hover: #000000;
+  --brand: var(--ink);
+  --brand-hover: var(--ink-hover);
+  --brand-on: #ffffff;
+  --brand-soft: #eceef1;
+
+  --gold: #e9a13b;
+  --gold-ink: #8a5a12;
+  --gold-soft: #fdf3e2;
+  --green: #12a150;
+  --red: #d9382a;
+  --red-soft: #fdecea;
+  --blue: #0b6efd;
+  --blue-soft: #eaf1ff;
+
+  /* редкости */
+  --r-common: #9aa1ab;
+  --r-rare: #3b82f6;
+  --r-epic: #8b5cf6;
+  --r-legend: #e9a13b;
+
+  /* ---------- радиусы (масштабируются настройкой) ---------- */
+  --rad: 1;
+  --r-xs: calc(6px * var(--rad));
+  --r-sm: calc(9px * var(--rad));
+  --r-md: calc(11px * var(--rad));
+  --r-lg: calc(14px * var(--rad));
+  --r-xl: calc(18px * var(--rad));
+  --r-full: 999px;
+
+  /* ---------- глубина ---------- */
+  --depth: 1;
+  --elev-1: 0 calc(1px * var(--depth)) calc(2px * var(--depth)) rgba(16, 20, 26, 0.1),
+    0 calc(3px * var(--depth)) calc(8px * var(--depth)) rgba(16, 20, 26, 0.07);
+  --elev-2: 0 calc(2px * var(--depth)) calc(4px * var(--depth)) rgba(16, 20, 26, 0.1),
+    0 calc(10px * var(--depth)) calc(24px * var(--depth)) rgba(16, 20, 26, 0.11);
+  --elev-3: 0 calc(6px * var(--depth)) calc(14px * var(--depth)) rgba(16, 20, 26, 0.12),
+    0 calc(22px * var(--depth)) calc(48px * var(--depth)) rgba(16, 20, 26, 0.16);
+  --elev-4: 0 calc(12px * var(--depth)) calc(30px * var(--depth)) rgba(16, 20, 26, 0.18),
+    0 calc(38px * var(--depth)) calc(80px * var(--depth)) rgba(16, 20, 26, 0.2);
+
+  /* верхний блик — «фаска» поверхности */
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --bevel-dark: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  /* «толщина» кнопки — нижняя кромка */
+  --edge: 0 2px 0 rgba(16, 20, 26, 0.07);
+  --edge-brand: 0 2px 0 color-mix(in srgb, var(--brand) 70%, #000000);
+  --press: inset 0 2px 4px rgba(16, 20, 26, 0.12);
+  /* «Углубление»: углублённые области (витрины, слоты) */
+  --well: linear-gradient(180deg, #e4e9ef 0%, #f1f4f8 48%, #f9fafc 100%);
+  --well-shadow: inset 0 4px 9px rgba(16, 20, 26, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+
+  --sh-1: var(--elev-1);
+  --sh-2: var(--elev-2);
+  --sh-3: var(--elev-3);
+  --sh-4: var(--elev-4);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--brand) 30%, transparent);
+
+  /* ---------- движение ---------- */
+  --dur-1: 0.12s;
+  --dur-2: 0.18s;
+  --dur-3: 0.28s;
+  --dur-4: 0.42s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- размеры ---------- */
+  --topbar-h: 64px;
+  --page-max: 1180px;
+  --grid-item: 158px;
+  --pad-view: 26px;
+  --gap-grid: 14px;
+  --blur: 0px;
+
+  /* старые имена */
+  --acc: var(--brand);
+  --acc-2: var(--brand);
+  --mint: var(--green);
+  --muted: var(--text-2);
+  --panel: var(--surface);
+}
+
+/* ============================================================
+   Акцентный цвет (Настройки → Оформление)
+   ============================================================ */
+html[data-accent="ink"] {
+  --brand: #15181c;
+  --brand-hover: #000000;
+  --brand-on: #ffffff;
+  --brand-soft: #eceef1;
+}
+
+html[data-accent="blue"] {
+  --brand: #1b6ff0;
+  --brand-hover: #1259c9;
+  --brand-on: #ffffff;
+  --brand-soft: #e8f0ff;
+}
+
+html[data-accent="violet"] {
+  --brand: #6b46f2;
+  --brand-hover: #5736d6;
+  --brand-on: #ffffff;
+  --brand-soft: #efeaff;
+}
+
+html[data-accent="green"] {
+  --brand: #129a55;
+  --brand-hover: #0d7c44;
+  --brand-on: #ffffff;
+  --brand-soft: #e4f7ec;
+}
+
+html[data-accent="orange"] {
+  --brand: #e7781c;
+  --brand-hover: #c86212;
+  --brand-on: #ffffff;
+  --brand-soft: #fdf0e2;
+}
+
+html[data-accent="pink"] {
+  --brand: #e04a8b;
+  --brand-hover: #c33a76;
+  --brand-on: #ffffff;
+  --brand-soft: #fdeaf2;
+}
+
+/* ============================================================
+   Скругление
+   ============================================================ */
+html[data-radius="sm"] {
+  --rad: 0.55;
+}
+
+html[data-radius="lg"] {
+  --rad: 1.55;
+}
+
+/* ============================================================
+   Глубина теней
+   ============================================================ */
+html[data-depth="soft"] {
+  --depth: 0.55;
+}
+
+html[data-depth="deep"] {
+  --depth: 1.75;
+}
+
+/* ============================================================
+   Плотность интерфейса
+   ============================================================ */
+html[data-density="compact"] {
+  --grid-item: 132px;
+  --gap-grid: 10px;
+  --pad-view: 18px;
+  --topbar-h: 58px;
+}
+
+html[data-density="cozy"] {
+  --grid-item: 192px;
+  --gap-grid: 18px;
+  --pad-view: 32px;
+}
+
+/* ============================================================
+   Фон приложения
+   ============================================================ */
+html[data-bg="gradient"] body {
+  background:
+    radial-gradient(90% 60% at 50% -10%, #f6f9fc 0%, transparent 55%),
+    linear-gradient(180deg, #e9edf3 0%, #d6dce6 100%);
+}
+
+html[data-bg="grid"] body {
+  background-color: #eef0f3;
+  background-image:
+    linear-gradient(rgba(20, 24, 28, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 24, 28, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px;
+  background-position: center;
+}
+
+html[data-bg="warm"] body {
+  background:
+    radial-gradient(70% 50% at 12% 0%, #fff6ea 0%, transparent 62%),
+    radial-gradient(60% 50% at 90% 20%, #eef4ff 0%, transparent 60%),
+    #f3f2f0;
+}
+
+/* ============================================================
+   Тёмная тема
+   ============================================================ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #14161a;
+  --bg-2: #191c21;
+  --surface: #202429;
+  --surface-2: #262b31;
+  --surface-3: #2d333a;
+  --surface-4: #363d45;
+  --surface-grad: linear-gradient(180deg, #262b31 0%, #22272d 60%, #1e2228 100%);
+  --surface-grad-2: linear-gradient(180deg, #2a3037, #21262c);
+
+  --line: #2f353c;
+  --line-2: #3b424a;
+  --line-3: #4b535c;
+
+  --text: #f2f4f7;
+  --text-2: #a9b1bb;
+  --text-3: #7d858f;
+  --on-ink: #14181c;
+
+  --ink: #f2f4f7;
+  --ink-hover: #ffffff;
+
+  --gold-soft: #33281a;
+  --gold-ink: #f0be6d;
+  --red-soft: #3a201d;
+  --blue-soft: #1b2740;
+
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --bevel-dark: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --edge: 0 2px 0 rgba(0, 0, 0, 0.35);
+  --edge-brand: 0 2px 0 rgba(0, 0, 0, 0.45);
+  --press: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+  --well: linear-gradient(180deg, #171b20 0%, #1e2227 55%, #23282e 100%);
+  --well-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+
+  --elev-1: 0 calc(1px * var(--depth)) calc(3px * var(--depth)) rgba(0, 0, 0, 0.45);
+  --elev-2: 0 calc(2px * var(--depth)) calc(6px * var(--depth)) rgba(0, 0, 0, 0.4),
+    0 calc(8px * var(--depth)) calc(22px * var(--depth)) rgba(0, 0, 0, 0.45);
+  --elev-3: 0 calc(6px * var(--depth)) calc(14px * var(--depth)) rgba(0, 0, 0, 0.45),
+    0 calc(20px * var(--depth)) calc(44px * var(--depth)) rgba(0, 0, 0, 0.5);
+  --elev-4: 0 calc(12px * var(--depth)) calc(30px * var(--depth)) rgba(0, 0, 0, 0.55),
+    0 calc(36px * var(--depth)) calc(72px * var(--depth)) rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme="dark"][data-accent="ink"] {
+  --brand: #f2f4f7;
+  --brand-hover: #ffffff;
+  --brand-on: #14181c;
+  --brand-soft: #31373e;
+}
+
+html[data-theme="dark"][data-accent="blue"] {
+  --brand: #4a8dff;
+  --brand-on: #10141a;
+  --brand-hover: #6aa1ff;
+  --brand-soft: #1d2a42;
+}
+
+html[data-theme="dark"][data-accent="violet"] {
+  --brand: #9370ff;
+  --brand-on: #10141a;
+  --brand-hover: #a98cff;
+  --brand-soft: #2a2342;
+}
+
+html[data-theme="dark"][data-accent="green"] {
+  --brand: #2ec97a;
+  --brand-on: #10141a;
+  --brand-hover: #45db90;
+  --brand-soft: #163326;
+}
+
+html[data-theme="dark"][data-accent="orange"] {
+  --brand: #ff9b3d;
+  --brand-on: #10141a;
+  --brand-hover: #ffb066;
+  --brand-soft: #34281a;
+}
+
+html[data-theme="dark"][data-accent="pink"] {
+  --brand: #ff6aa8;
+  --brand-on: #10141a;
+  --brand-hover: #ff8cbd;
+  --brand-soft: #351f2b;
+}
+
+html[data-theme="dark"][data-bg="gradient"] body {
+  background:
+    radial-gradient(80% 55% at 50% -10%, #22262c 0%, transparent 62%),
+    linear-gradient(180deg, #1a1d22 0%, #111316 100%);
+}
+
+html[data-theme="dark"][data-bg="grid"] body {
+  background-color: #14161a;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px;
+}
+
+html[data-theme="dark"][data-bg="warm"] body {
+  background:
+    radial-gradient(70% 50% at 12% 0%, #2a2318 0%, transparent 62%),
+    radial-gradient(60% 50% at 90% 20%, #1b2333 0%, transparent 60%),
+    #15171a;
+}

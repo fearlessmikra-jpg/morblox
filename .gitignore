@@ -1,0 +1,11 @@
+# рантайм-данные сервера (аккаунты, токены) — не в репозиторий
+server/data/db.json
+server/data/*.tmp
+
+# скриншоты и локальные артефакты
+screenshots/
+uploads/
+*.zip
+*.log
+.DS_Store
+node_modules/

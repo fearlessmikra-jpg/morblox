@@ -1,0 +1,50 @@
+Morblox — звуки интерфейса
+===========================
+
+Все 12 файлов в этой папке собраны скриптом tools/fetch_audio.py из
+сэмплов, опубликованных под лицензией CC0 1.0 (public domain) на OpenGameArt.org.
+CC0 не требует указания автора, но источники перечислены ниже из уважения к авторам.
+
+Источники (CC0 1.0 Universal):
+  * qubodup — «Button Click Sound Effect (CC0/Public Domain)»
+    https://opengameart.org/content/button-click-sound-effect-cc0public-domain
+    → qubodup-click1.wav, qubodup-hover1.wav (клик и наведение)
+
+  * «Click sounds(6)»
+    https://opengameart.org/content/click-sounds6
+    → click_sound_1.mp3, click_sound_2.mp3, click_sound_4.mp3,
+      click_sound_5.mp3, click_sound_6.mp3 (клики, переключатель, монета, одежда)
+
+  * «Click»
+    https://opengameart.org/content/click-0
+    → click_0.wav (низкий «глухой» звук для ошибки)
+
+  * «Menu Choice»
+    https://opengameart.org/content/menu-choice
+    → Menu Choice.mp3 (мягкий блип: выбор, открытие/закрытие, успех)
+
+Что делает конвейер (tools/fetch_audio.py):
+  * обрезка тишины, приведение к 44.1 kHz моно;
+  * мягкий lowpass 2.2–6 kHz — убирает «щелчок по ушам» и жёсткий верх;
+  * короткие фейды (2.5 мс вход, 20–160 мс хвост);
+  * тихая нормализация по пику (-13 … -19 dBFS, наведение -25 dBFS);
+  * кодек OGG/Vorbis (libsndfile), файлы 4–6 КБ.
+
+Итоговый набор:
+  click        клик по кнопке
+  click_soft   повторный/второстепенный клик
+  hover        наведение курсора
+  select       выбор варианта (акцент, вкладка, чип)
+  toggle       тумблер
+  equip        надеть предмет
+  unequip      снять предмет
+  open         шторка, модалка, переход
+  close        закрытие
+  success      сохранение
+  error        неверный ввод
+  coin         морблоксы
+
+Громкость в приложении — src/js/ui/sfx.js (общий гейн + lowpass 8 kHz),
+пользователь может выключить звук в Настройки → Звук.
+tools/gen_audio.py — прежний синтезатор, оставлен как офлайн-фолбэк,
+если сэмплы скачать нельзя.

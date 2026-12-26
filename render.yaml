@@ -1,0 +1,24 @@
+# Morblox на Render (бесплатный тариф).
+# New → Blueprint → выбрать этот репозиторий → Apply. Render сам прочитает файл.
+# Даёт постоянный адрес https://<имя-сервиса>.onrender.com
+#
+# Важно про данные на free-тарифе: диск (disk:) платный, поэтому база живёт
+# в файловой системе контейнера и обнуляется при передеплое/рестарте.
+# Чтобы после рестарта сразу были аккаунты, сервер сам создаёт демо-пару
+# BlockyPilot / mira_stone (пароль из MORBLOX_DEMO_PASSWORD).
+services:
+  - type: web
+    name: morblox
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: MORBLOX_DATA
+        value: /tmp/db.json
+      - key: MORBLOX_DEMO_PASSWORD
+        value: morblox123
